@@ -16,16 +16,39 @@ for error in validator.validate(data):
     print(error)
 ```
 
-Outputs:
+Outputs a `Page error`:
 
 ```console
+Page error
 'version' is a required property
+
+Page error
 'data' is a required property
 ```
 
-With more complete/complex data and errors:
+Indicating a problem with the top-level data structure (the page of data).
+
+With slightly more complex data:
 
 ```python
+data = { "version": "0.2.0", "data": { "status_changes": "data here" } }
+
+for error in validator.validate(data):
+    print(error)
+```
+
+Outputs a `Payload error`:
+
+```console
+Payload error in data.status_changes
+value is not of type 'array'
+```
+
+Indicating a problem with the `data` payload (in this case, `"data here"` is not the required type `array`)
+
+A more involved `Payload error`:
+
+```
 data = { "version": "0.2.0", "data": { "status_changes": [{}] } }
 
 for error in validator.validate(data):
@@ -35,17 +58,35 @@ for error in validator.validate(data):
 Outputs:
 
 ```console
+Payload error in data.status_changes[0]
 'provider_name' is a required property
+
+Payload error in data.status_changes[0]
 'provider_id' is a required property
+
+Payload error in data.status_changes[0]
 'device_id' is a required property
+
+Payload error in data.status_changes[0]
 'vehicle_id' is a required property
+
+Payload error in data.status_changes[0]
 'vehicle_type' is a required property
+
+Payload error in data.status_changes[0]
 'propulsion_type' is a required property
+
+Payload error in data.status_changes[0]
 'event_type' is a required property
+
+Payload error in data.status_changes[0]
 'event_type_reason' is a required property
+
+Payload error in data.status_changes[0]
 'event_time' is a required property
+
+Payload error in data.status_changes[0]
 'event_location' is a required property
-{} is valid under each of {'properties': {'event_type': {'type': 'string', 'description': 'The type of the event', 'enum': ['reserved']}, 'event_type_reason': {'type': 'string', 'description': 'The reason for the event', 'enum': ['user_pick_up']}}}, {'properties': {'event_type': {'type': 'string', 'description': 'The type of the event', 'enum': ['unavailable']}, 'event_type_reason': {'type': 'string', 'description': 'The reason for the event', 'enum': ['default', 'low_battery', 'maintenance']}}}, {'properties': {'event_type': {'type': 'string', 'description': 'The type of the event', 'enum': ['removed']}, 'event_type_reason': {'type': 'string', 'description': 'The reason for the event', 'enum': ['service_end', 'rebalance_pick_up', 'maintenance_pick_up']}}}, {'properties': {'event_type': {'type': 'string', 'description': 'The type of the event', 'enum': ['available']}, 'event_type_reason': {'type': 'string', 'description': 'The reason for the event', 'enum': ['service_start', 'user_drop_off', 'rebalance_drop_off', 'maintenance_drop_off']}}}
 ```
 
 If you already have an instance of `ProviderSchema`, this can be used to initialize a validator:
