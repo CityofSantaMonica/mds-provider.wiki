@@ -68,7 +68,7 @@ A shortcut for the above is to simply call `validate()` on the `ProviderSchema` 
 from mds.schema import ProviderSchema
 from mds.schema.validation import ProviderDataValidator
 
-schema = ProviderSchema(schema_type="status_changes", ref="dev")
+schema = ProviderSchema.StatusChanges(ref="dev")
 data = {}
 
 for error in schema.validate(data):
