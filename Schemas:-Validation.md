@@ -9,7 +9,7 @@ The easiest way is to create an instance of a validator for a schema type and (g
 ```python
 from mds.schema.validation import ProviderDataValidator
 
-validator = ProviderDataValidator(schema_type="status_changes", ref="dev")
+validator = ProviderDataValidator.StatusChanges(ref="dev")
 data = {}
 
 for error in validator.validate(data):
@@ -54,8 +54,8 @@ If you already have an instance of `ProviderSchema`, this can be used to initial
 from mds.schema import ProviderSchema
 from mds.schema.validation import ProviderDataValidator
 
-schema = ProviderSchema(schema_type="status_changes", ref="dev")
-validator = ProviderDataValidator(provider_schema=schema)
+schema = ProviderSchema.StatusChanges(ref="dev")
+validator = ProviderDataValidator(schema)
 data = {}
 
 for error in validator.validate(data):
